@@ -6,7 +6,7 @@ app_name = "fnb"
 
 urlpatterns = [
     path("", views.menu, name="menu"),
-    path("mine/", views.my_orders, name="my_orders"),
+    path("my-orders/", views.my_orders, name="my_orders"),
     path("staff/", views.staff_orders, name="staff_orders"),
     path("staff/<int:order_id>/advance/", views.advance_order, name="advance_order"),
 ]
