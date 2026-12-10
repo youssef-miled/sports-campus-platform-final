@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">My bookings</h1>
+{% include "booking/_messages.html" %}
+
+{% for booking in bookings %}
+<div class="card mb-3">
+  <div class="card-body">
+    <div class="d-flex justify-content-between">
+      <h5 class="card-title">{{ booking.reference }}</h5>
+      <span class="badge bg-secondary">{{ booking.get_status_display }}</span>
+    </div>
+    <p class="mb-1">
+      {{ booking.slot.court.name }} on {{ booking.slot.date|date:"d/m/Y" }}
+      at {{ booking.slot.start_time|time:"H:i" }} ({{ booking.slot.duration_minutes }} min)
+    </p>
+    <p class="mb-2"><strong>Price: {{ booking.total_price_tnd|floatformat:2 }} TND</strong></p>
+    {% if booking.status == "CONFIRMED" %}
+    <form method="post" action="{% url 'booking:cancel_booking' booking.reference %}">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+{% empty %}
+<p>You have no bookings yet.</p>
+{% endfor %}
+
+<a href="{% url 'booking:slots' %}" class="btn btn-primary">Book a court</a>
+{% endblock %}

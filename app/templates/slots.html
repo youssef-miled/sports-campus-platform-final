@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Book a court</h1>
+{% include "booking/_messages.html" %}
+
+<form method="get" class="row g-2 mb-4">
+  <div class="col-auto">
+    <select name="court" class="form-select" required>
+      <option value="">Choose a court</option>
+      {% for court in courts %}
+      <option value="{{ court.id }}" {% if court.id == selected_court %}selected{% endif %}>
+        {{ court.name }} ({{ court.get_sport_display }})
+      </option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-auto">
+    <input type="date" name="date" value="{{ day }}" class="form-control">
+  </div>
+  <div class="col-auto">
+    <button type="submit" class="btn btn-primary">Show slots</button>
+    <a href="{% url 'booking:my_bookings' %}" class="btn btn-outline-secondary">My bookings</a>
+  </div>
+</form>
+
+{% if selected_court %}
+<table class="table align-middle">
+  <thead>
+    <tr><th>Start</th><th>Duration</th><th>Price</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for row in rows %}
+    <tr>
+      <td>{{ row.slot.start_time|time:"H:i" }}</td>
+      <td>{{ row.slot.duration_minutes }} min</td>
+      <td>{{ row.price|floatformat:2 }} TND</td>
+      <td>
+        {% if row.available %}
+        <form method="post" action="{% url 'booking:book_slot' row.slot.id %}">
+          {% csrf_token %}
+          <input type="hidden" name="court" value="{{ selected_court }}">
+          <input type="hidden" name="date" value="{{ day }}">
+          <button type="submit" class="btn btn-sm btn-primary">Book</button>
+        </form>
+        {% else %}
+        <span class="text-muted">Not available</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">No slots for this court on this date.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}
