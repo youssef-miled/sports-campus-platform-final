@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Cafeteria menu</h1>
+{% include "fnb_ordering/_messages.html" %}
+
+<form method="post">
+  {% csrf_token %}
+  <table class="table align-middle">
+    <thead>
+      <tr><th>Item</th><th>Category</th><th>Price</th><th>In stock</th><th>Quantity</th></tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.get_category_display }}</td>
+        <td>{{ item.price_tnd|floatformat:2 }} TND</td>
+        <td>{{ item.stock }}</td>
+        <td>
+          <input type="number" name="qty_{{ item.id }}" min="0" max="{{ item.stock }}"
+                 value="0" class="form-control" style="width: 90px;">
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No items available right now.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="mb-3">
+    <label for="pickup_time" class="form-label">Pickup time</label>
+    <input type="datetime-local" id="pickup_time" name="pickup_time"
+           class="form-control" style="max-width: 280px;" required>
+  </div>
+  <button type="submit" class="btn btn-primary">Place order</button>
+  <a href="{% url 'fnb:my_orders' %}" class="btn btn-outline-secondary">My orders</a>
+</form>
+{% endblock %}

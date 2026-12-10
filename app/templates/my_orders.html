@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">My orders</h1>
+{% include "fnb_ordering/_messages.html" %}
+
+{% for order in orders %}
+<div class="card mb-3">
+  <div class="card-body">
+    <div class="d-flex justify-content-between">
+      <h5 class="card-title">{{ order.order_number }}</h5>
+      <span class="badge bg-secondary">{{ order.get_status_display }}</span>
+    </div>
+    <p class="mb-1">Pickup: {{ order.pickup_time|date:"d/m/Y H:i" }}</p>
+    <ul>
+      {% for item in order.items.all %}
+      <li>{{ item.quantity }} x {{ item.menu_item.name }} ({{ item.subtotal|floatformat:2 }} TND)</li>
+      {% endfor %}
+    </ul>
+    <strong>Total: {{ order.total_tnd|floatformat:2 }} TND</strong>
+  </div>
+</div>
+{% empty %}
+<p>You have no orders yet.</p>
+{% endfor %}
+
+<a href="{% url 'fnb:menu' %}" class="btn btn-primary">Order something</a>
+{% endblock %}
