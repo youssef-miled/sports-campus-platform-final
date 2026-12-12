@@ -16,11 +16,15 @@ class PricingStrategy(ABC):
 
 
 class PeakPricing(PricingStrategy):
+    label = "Peak hours"
+
     def compute_price(self, court, slot):
         return base_price(court, slot) * 1.25
 
 
 class OffPeakPricing(PricingStrategy):
+    label = "Off-peak"
+
     def compute_price(self, court, slot):
         return base_price(court, slot) * 0.85
 

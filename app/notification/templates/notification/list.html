@@ -2,15 +2,26 @@
 {% block title %}Notifications{% endblock %}
 
 {% block content %}
-<h2>Notifications</h2>
-
-{% for notification in notifications %}
-  <div class="card card-body mb-2 {% if not notification.is_read %}border-success{% endif %}">
-    {% if not notification.is_read %}<span class="badge bg-success mb-1" style="width: fit-content;">New</span>{% endif %}
-    {{ notification.message }}
-    <small class="text-muted">{{ notification.created_at|date:"d M Y, H:i" }}</small>
+<div class="fo-section-head">
+  <div>
+    <h1>Notifications</h1>
+    <p>Updates about your cafeteria orders, newest first.</p>
   </div>
-{% empty %}
-  <p class="text-muted">No notifications yet. Place an order and you'll be notified here when it changes.</p>
-{% endfor %}
+</div>
+
+<ul class="notif-list">
+  {% for notification in notifications %}
+  <li class="notif {% if not notification.is_read %}is-new{% endif %}">
+    <span class="notif-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+    </span>
+    <div>
+      <p>{{ notification.message }} {% if not notification.is_read %}<span class="chip">New</span>{% endif %}</p>
+      <small>{{ notification.created_at|date:"d M Y, H:i" }}</small>
+    </div>
+  </li>
+  {% empty %}
+  <li class="empty-state"><b>No notifications yet</b>Place an order and you'll be told here each time it moves forward.</li>
+  {% endfor %}
+</ul>
 {% endblock %}

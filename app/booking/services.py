@@ -5,6 +5,7 @@ from accounts.services import AuthenticationService
 from sports_campus.errors import BusinessError
 
 from .models import Booking, Court, TimeSlot
+from .pricing import strategy_for
 
 
 class BookingService:
@@ -24,6 +25,7 @@ class BookingService:
                 "slot": slot,
                 "price": court.calculate_rental_price(slot),
                 "available": slot.is_available(),
+                "pricing": strategy_for(slot).label,
             }
             for slot in slots
         ]

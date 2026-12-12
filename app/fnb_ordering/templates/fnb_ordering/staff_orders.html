@@ -1,33 +1,55 @@
 {% extends "base.html" %}
-{% block content %}
-<h1 class="h3 mb-3">Orders to prepare</h1>
+{% block title %}Orders to prepare{% endblock %}
 
-<table class="table align-middle">
-  <thead>
-    <tr><th>Order</th><th>Player</th><th>Pickup</th><th>Items</th><th>Status</th><th></th></tr>
-  </thead>
-  <tbody>
-    {% for order in orders %}
-    <tr>
-      <td>{{ order.order_number }}</td>
-      <td>{{ order.player }}</td>
-      <td>{{ order.pickup_time|date:"d/m/Y H:i" }}</td>
-      <td>
-        {% for item in order.items.all %}
-          {{ item.quantity }} x {{ item.menu_item.name }}<br>
-        {% endfor %}
-      </td>
-      <td><span class="badge bg-secondary">{{ order.get_status_display }}</span></td>
-      <td>
-        <form method="post" action="{% url 'fnb:advance_order' order.id %}">
-          {% csrf_token %}
-          <button type="submit" class="btn btn-sm btn-primary">Next step</button>
-        </form>
-      </td>
-    </tr>
-    {% empty %}
-    <tr><td colspan="6">No orders waiting.</td></tr>
-    {% endfor %}
-  </tbody>
-</table>
+{% block content %}
+<div class="fo-section-head">
+  <div>
+    <h1>Orders to prepare</h1>
+    <p class="live-note"><span class="live-dot"></span> Live: new orders appear by themselves. Sorted by pickup time.</p>
+  </div>
+</div>
+
+<div class="kpis kpis-3">
+  <div class="kpi"><p>Waiting orders</p><strong>{{ orders|length }}</strong></div>
+  <div class="kpi"><p>Next pickup</p><strong>{% if orders %}{{ orders.0.pickup_time|time:"H:i" }}{% else %}–{% endif %}</strong></div>
+  <div class="kpi"><p>Time now</p><strong>{% now "H:i" %}</strong></div>
+</div>
+
+<div class="panel">
+  <table class="table">
+    <thead>
+      <tr><th>Order</th><th>Player</th><th>Pickup</th><th>Items</th><th>Status</th><th class="right">Action</th></tr>
+    </thead>
+    <tbody>
+      {% for order in orders %}
+      <tr>
+        <td><b>{{ order.order_number }}</b></td>
+        <td>{{ order.player }}</td>
+        <td>{{ order.pickup_time|date:"d/m H:i" }}</td>
+        <td>
+          {% for item in order.items.all %}{{ item.quantity }} × {{ item.menu_item.name }}<br>{% endfor %}
+        </td>
+        <td><span class="status status-{{ order.status|lower }}">{{ order.get_status_display }}</span></td>
+        <td class="actions">
+          <form method="post" action="{% url 'fnb:advance_order' order.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary btn-small">
+              {% if order.status == "PLACED" %}Start preparing{% elif order.status == "IN_PREPARATION" %}Mark as ready{% else %}Mark as picked up{% endif %}
+            </button>
+          </form>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6" class="empty">No orders waiting. Enjoy the calm!</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Reload every 15 seconds so new orders show up without clicking anything
+  setTimeout(() => window.location.reload(), 15000);
+</script>
 {% endblock %}

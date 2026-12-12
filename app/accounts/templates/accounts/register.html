@@ -1,50 +1,59 @@
 {% extends "base.html" %}
 {% block title %}Create an account{% endblock %}
+{% block body_class %}auth{% endblock %}
 
 {% block content %}
-<div class="row justify-content-center">
-  <div class="col-md-6">
-    <h2>Create a player account</h2>
-    <form method="post" class="card card-body">
-      {% csrf_token %}
+<div class="auth-card auth-wide">
+  <h1>Create a player account</h1>
+  <p class="muted">A few details and you can book your first court.</p>
+  <form method="post">
+    {% csrf_token %}
+    <div class="grid-2">
+      <div class="field">
+        <label for="name">Full name</label>
+        <input type="text" id="name" name="name" value="{{ request.POST.name }}" required>
+      </div>
+      <div class="field">
+        <label for="phone">Phone <span class="muted">(optional)</span></label>
+        <input type="tel" id="phone" name="phone" placeholder="+216 ..." value="{{ request.POST.phone }}">
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" value="{{ request.POST.email }}" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+        <span class="hint">At least 8 characters, with letters and digits.</span>
+      </div>
+    </div>
 
-      <label class="form-label" for="name">Full name</label>
-      <input class="form-control mb-3" type="text" id="name" name="name"
-             value="{{ request.POST.name }}" required>
-
-      <label class="form-label" for="email">Email</label>
-      <input class="form-control mb-3" type="email" id="email" name="email"
-             value="{{ request.POST.email }}" required>
-
-      <label class="form-label" for="phone">Phone (optional)</label>
-      <input class="form-control mb-3" type="text" id="phone" name="phone"
-             value="{{ request.POST.phone }}">
-
-      <label class="form-label" for="password">Password</label>
-      <input class="form-control" type="password" id="password" name="password" required>
-      <div class="form-text mb-3">At least 8 characters, with letters and digits.</div>
-
-      <label class="form-label">Sports you play</label>
-      <div class="mb-3">
+    <fieldset class="field">
+      <legend>Sports you play</legend>
+      <div class="role-choices role-choices-2">
         {% for value, label in sports %}
-          <div class="form-check form-check-inline">
-            <input class="form-check-input" type="checkbox" id="sport-{{ value }}"
-                   name="sports" value="{{ value }}">
-            <label class="form-check-label" for="sport-{{ value }}">{{ label }}</label>
-          </div>
+        <label class="role-choice">
+          <input type="checkbox" name="sports" value="{{ value }}">
+          <span>{{ label }}<small>{% if value == "PADEL" %}Doubles on a glass-walled court{% else %}Small-sided games with friends{% endif %}</small></span>
+        </label>
         {% endfor %}
       </div>
+    </fieldset>
 
-      <label class="form-label" for="skill_level">Skill level</label>
-      <select class="form-select mb-3" id="skill_level" name="skill_level">
+    <fieldset class="field">
+      <legend>Skill level</legend>
+      <div class="role-choices">
         {% for value, label in levels %}
-          <option value="{{ value }}">{{ label }}</option>
+        <label class="role-choice">
+          <input type="radio" name="skill_level" value="{{ value }}" {% if forloop.first %}checked{% endif %}>
+          <span>{{ label }}<small>{% if forloop.first %}Just starting out{% elif forloop.last %}Competitive player{% else %}I play regularly{% endif %}</small></span>
+        </label>
         {% endfor %}
-      </select>
+      </div>
+    </fieldset>
 
-      <button class="btn btn-success w-100">Create account</button>
-    </form>
-    <p class="mt-3 text-center">Already have an account? <a href="{% url 'accounts:login' %}">Log in</a></p>
-  </div>
+    <button class="btn btn-primary btn-block">Create my account</button>
+  </form>
+  <p class="auth-switch">Already have an account? <a href="{% url 'accounts:login' %}">Log in</a></p>
 </div>
 {% endblock %}

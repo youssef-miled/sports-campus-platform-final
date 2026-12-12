@@ -12,6 +12,8 @@ from .services import AuthenticationService
 
 
 def login_view(request):
+    if request.user.is_authenticated:
+        return redirect("accounts:home")
     if request.method == "POST":
         try:
             result = AuthenticationService.authenticate(
@@ -32,6 +34,8 @@ def logout_view(request):
 
 
 def register_view(request):
+    if request.user.is_authenticated:
+        return redirect("accounts:home")
     choices = {"sports": SportType.choices, "levels": SkillLevel.choices}
     if request.method == "POST":
         try:

@@ -1,0 +1,7 @@
+Inter et Inter Display — Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
+Polices distribuées sous licence SIL Open Font License, version 1.1 (https://openfontlicense.org).
+Les fichiers .woff de ce dossier sont des sous-ensembles (caractères latins et français) des polices d'origine.
+
+TeX Gyre Adventor (TeXGyreAdventor-*.woff) — Copyright (c) 2006-2009 B. Jackowski, J. M. Nowacki (GUST e-foundry).
+Distribuée sous la GUST Font License (voir GUST-FONT-LICENSE.txt). Sous-ensembles latins, utilisés pour les titres
+de la page d'accueil à la place de « League Spartan » (police de la maquette, non incluse dans le projet).

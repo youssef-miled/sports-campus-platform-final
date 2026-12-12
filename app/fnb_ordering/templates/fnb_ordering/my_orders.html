@@ -1,26 +1,63 @@
 {% extends "base.html" %}
+{% block title %}My orders{% endblock %}
+
 {% block content %}
-<h1 class="h3 mb-3">My orders</h1>
+<div class="fo-section-head">
+  <div>
+    <h1>My orders</h1>
+    <p class="live-note"><span class="live-dot"></span> Live: this page updates by itself when the cafeteria moves your order forward.</p>
+  </div>
+  <a href="{% url 'fnb:menu' %}" class="btn btn-primary">Order something</a>
+</div>
 
 {% for order in orders %}
-<div class="card mb-3">
-  <div class="card-body">
-    <div class="d-flex justify-content-between">
-      <h5 class="card-title">{{ order.order_number }}</h5>
-      <span class="badge bg-secondary">{{ order.get_status_display }}</span>
+<div class="panel">
+  <div class="panel-head">
+    <div>
+      <h2>{{ order.order_number }}</h2>
+      <span class="muted">Pickup {{ order.pickup_time|date:"l d M, H:i" }}</span>
     </div>
-    <p class="mb-1">Pickup: {{ order.pickup_time|date:"d/m/Y H:i" }}</p>
-    <ul>
-      {% for item in order.items.all %}
-      <li>{{ item.quantity }} x {{ item.menu_item.name }} ({{ item.subtotal|floatformat:2 }} TND)</li>
-      {% endfor %}
-    </ul>
-    <strong>Total: {{ order.total_tnd|floatformat:2 }} TND</strong>
+    <span class="status status-{{ order.status|lower }}">{{ order.get_status_display }}</span>
   </div>
+
+  <!-- The order's progress: each step is done, current, or still to come -->
+  <ol class="etapes etapes-small">
+    <li class="etape {% if order.status == 'PLACED' %}is-current{% else %}is-done{% endif %}">
+      <span class="etape-pastille"><span class="etape-num">1</span><svg class="etape-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <span class="etape-txt"><b>Placed</b><small>We got your order</small></span>
+    </li>
+    <li class="etape {% if order.status == 'IN_PREPARATION' %}is-current{% elif order.status == 'READY' or order.status == 'PICKED_UP' %}is-done{% endif %}">
+      <span class="etape-pastille"><span class="etape-num">2</span><svg class="etape-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <span class="etape-txt"><b>In preparation</b><small>The cafeteria is on it</small></span>
+    </li>
+    <li class="etape {% if order.status == 'READY' %}is-current{% elif order.status == 'PICKED_UP' %}is-done{% endif %}">
+      <span class="etape-pastille"><span class="etape-num">3</span><svg class="etape-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <span class="etape-txt"><b>Ready</b><small>Come to the counter</small></span>
+    </li>
+    <li class="etape {% if order.status == 'PICKED_UP' %}is-done{% endif %}">
+      <span class="etape-pastille"><span class="etape-num">4</span><svg class="etape-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <span class="etape-txt"><b>Picked up</b><small>Enjoy!</small></span>
+    </li>
+  </ol>
+
+  <ul class="order-items">
+    {% for item in order.items.all %}
+    <li><span>{{ item.quantity }} × {{ item.menu_item.name }}</span><span>{{ item.subtotal|floatformat:2 }} TND</span></li>
+    {% endfor %}
+  </ul>
+  <div class="cart-total"><span class="muted">Total</span><strong>{{ order.total_tnd|floatformat:2 }} TND</strong></div>
 </div>
 {% empty %}
-<p>You have no orders yet.</p>
+<div class="empty-state">
+  <b>No orders yet</b>Thirsty after your match? Order before you finish.
+  <br><a href="{% url 'fnb:menu' %}" class="btn btn-primary">See the menu</a>
+</div>
 {% endfor %}
+{% endblock %}
 
-<a href="{% url 'fnb:menu' %}" class="btn btn-primary">Order something</a>
+{% block scripts %}
+<script>
+  // Reload the page every 15 seconds, so a new status appears without clicking anything
+  setTimeout(() => window.location.reload(), 15000);
+</script>
 {% endblock %}

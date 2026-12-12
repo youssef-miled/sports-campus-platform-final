@@ -1,0 +1,108 @@
+/* =========================================================
+   campus.css: additions for the Sports Campus pages.
+   Loaded AFTER style.css and composants.css.
+   ========================================================= */
+
+/* ---------- Status labels (bookings and orders) ---------- */
+.status-confirmed, .status-picked_up { background: var(--mint-soft); color: var(--deep); }
+.status-cancelled { background: var(--red-soft); color: var(--red); }
+.status-placed { background: #EEF2F7; color: #2F4B7C; }
+.status-in_preparation { background: var(--amber-soft); color: var(--amber); }
+.status-ready { background: var(--deep); color: #fff; }
+
+/* ---------- Header: logout button and bell ---------- */
+.site-actions .site-icon { font: inherit; }
+.site-role { color: var(--mint); }
+
+/* ---------- Empty states ---------- */
+.empty-state { text-align: center; padding: 2.6em 1.5em; background: var(--paper); border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted); }
+.empty-state b { display: block; color: var(--ink); font-size: 1.05rem; margin-bottom: .3em; }
+.empty-state .btn { margin-top: 1em; }
+
+/* ---------- Booking: search card on the dark banner ---------- */
+.search-form { display: flex; flex-direction: column; gap: .2em; }
+.search-form .grid-2 { gap: 0 .8em; }
+.legend-row { display: flex; flex-wrap: wrap; gap: .5em; margin-top: .9em; font-size: .82rem; color: var(--muted); align-items: center; }
+
+/* ---------- Booking: slot cards ---------- */
+.slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1em; }
+.slot { display: flex; flex-direction: column; gap: .35em; padding: 1.1em 1.2em; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+        transition: border-color .3s, box-shadow .3s, transform .3s; }
+.slot:hover { border-color: #B9CBBF; box-shadow: var(--shadow); transform: translateY(-3px); }
+.slot-time { font-family: var(--font-title); font-size: 1.9rem; font-weight: 700; letter-spacing: -.03em; line-height: 1; }
+.slot-time small { font-family: var(--font); font-size: .8rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.slot .chip { align-self: flex-start; }
+.chip-peak { background: var(--amber-soft); color: var(--amber); }
+.slot form { margin-top: auto; padding-top: .5em; }
+.slot .btn { width: 100%; }
+.slot.is-taken { background: #FAFBFA; }
+.slot.is-taken .slot-time, .slot.is-taken .price { color: var(--muted); }
+.slot.is-taken:hover { transform: none; box-shadow: none; border-color: var(--line); }
+
+/* ---------- Booking and order cards ---------- */
+.ticket-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1em; }
+.ticket { display: flex; flex-direction: column; gap: .7em; padding: 1.3em 1.4em; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+.ticket-head { display: flex; justify-content: space-between; align-items: center; gap: .6em; }
+.ticket-ref { font-weight: 700; font-size: .78rem; letter-spacing: .06em; color: var(--muted); }
+.ticket-date { display: flex; gap: .9em; align-items: center; }
+.ticket-day { display: grid; place-items: center; width: 58px; height: 62px; flex: none; border-radius: 12px; background: var(--forest); color: #fff; line-height: 1.05; text-align: center; }
+.ticket-day b { font-family: var(--font-title); font-size: 1.5rem; }
+.ticket-day small { font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; color: var(--mint); }
+.ticket-date h3 { margin: 0 0 .15em; }
+.ticket-date p { margin: 0; color: var(--muted); font-size: .88rem; }
+.ticket-foot { display: flex; justify-content: space-between; align-items: center; gap: .6em; padding-top: .8em; border-top: 1px solid var(--line-2); }
+.ticket.is-cancelled { opacity: .65; }
+.ticket.is-cancelled .ticket-day { background: var(--muted); }
+
+/* ---------- Cafeteria menu ---------- */
+.menu-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 1.4em; align-items: start; }
+.menu-img { font-size: 3rem; }
+.menu-img.cat-drink { background: linear-gradient(135deg, #DDF3EA, #86E3CE); }
+.menu-img.cat-snack { background: linear-gradient(135deg, #FBEFD5, #F2C46D); }
+.menu-img.cat-meal { background: linear-gradient(135deg, #F6E3D8, #E9A07A); }
+.qty { display: grid; grid-template-columns: 40px 1fr 40px; gap: .4em; margin-top: auto; padding-top: .6em; }
+.qty .btn { min-height: 40px; padding: 0; font-size: 1.15rem; }
+.qty input { text-align: center; font-weight: 700; min-height: 40px; padding: .3em; -moz-appearance: textfield; }
+.qty input::-webkit-outer-spin-button, .qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.product-card.is-picked { border-color: var(--deep); box-shadow: 0 0 0 3px rgba(15, 81, 50, .12); }
+.basket { position: sticky; top: 1em; }
+.basket-lines { list-style: none; margin: 0 0 .8em; padding: 0; font-size: .9rem; }
+.basket-lines li { display: flex; justify-content: space-between; gap: .6em; padding: .45em 0; border-bottom: 1px solid var(--line-2); }
+.basket-total { display: flex; justify-content: space-between; align-items: baseline; margin: .4em 0 1em; }
+.basket-total strong { font-family: var(--font-title); font-size: 1.8rem; letter-spacing: -.03em; }
+
+/* ---------- Order tracker (Placed > In preparation > Ready > Picked up) ---------- */
+.etapes.etapes-small { padding: .7em .9em; margin: 0; box-shadow: none; }
+.etapes-small .etape-txt b { font-size: .8rem; }
+.etapes-small .etape-pastille { width: 2em; height: 2em; font-size: .8rem; }
+.order-items { list-style: none; margin: 0; padding: 0; font-size: .9rem; }
+.order-items li { display: flex; justify-content: space-between; padding: .3em 0; }
+.live-note { display: inline-flex; align-items: center; gap: .5em; font-size: .82rem; color: var(--muted); }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: #2E9E63; box-shadow: 0 0 0 0 rgba(46, 158, 99, .6); animation: livePulse 1.8s infinite; }
+@keyframes livePulse { 70% { box-shadow: 0 0 0 9px rgba(46, 158, 99, 0); } 100% { box-shadow: 0 0 0 0 rgba(46, 158, 99, 0); } }
+
+/* ---------- Notifications ---------- */
+.notif-list { list-style: none; margin: 0; padding: 0; }
+.notif { display: flex; gap: .9em; align-items: flex-start; padding: 1em 1.1em; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); margin-bottom: .6em; }
+.notif-icon { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 10px; background: var(--line-2); color: var(--muted); }
+.notif-icon svg { width: 19px; height: 19px; }
+.notif p { margin: 0; font-weight: 500; }
+.notif small { color: var(--muted); }
+.notif.is-new { border-color: #B9DCC6; background: #FBFEFC; }
+.notif.is-new .notif-icon { background: var(--mint-soft); color: var(--deep); }
+
+/* ---------- Register: sports and level as cards ---------- */
+.role-choices-2 { grid-template-columns: repeat(2, 1fr); }
+
+@media (max-width: 900px) {
+    .menu-layout { grid-template-columns: 1fr; }
+    .basket { position: static; }
+    .etapes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6em; }
+    .etape + .etape { border-left: 0; padding-left: 0; }
+}
+
+/* ---------- Small fixes ---------- */
+.fo-hero-dark .fo-title em { color: var(--mint); }
+.fo-float h2 { margin-bottom: .9em; }
+.site-foot-giant { font-size: clamp(56px, 10.5vw, 150px); white-space: nowrap; }
+.menu-img { aspect-ratio: 16 / 9; }

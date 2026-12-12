@@ -1,111 +1,105 @@
-<!doctype html>
+{% load static %}<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Sports Campus{% endblock %} · Sports Campus</title>
 
-  <!-- Bootstrap: a ready-made library of styles (buttons, tables, menus...) -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Our own colours and shapes, on top of Bootstrap -->
-  <style>
-    :root { --brand: #16a34a; --brand-dark: #15803d; --brand-soft: #dcfce7;
-            --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --bg: #f1f5f9;
-            --shadow: 0 1px 2px rgba(15,23,42,.06), 0 4px 16px rgba(15,23,42,.06); }
-    body { font-family: "Inter", system-ui, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink);
-           min-height: 100vh; display: flex; flex-direction: column; }
-    main { flex: 1; }
-    .app-nav { background: var(--ink); }
-    .app-nav .navbar-brand { font-weight: 700; display: flex; align-items: center; gap: .55rem; }
-    .brand-mark { width: 30px; height: 30px; border-radius: 9px; background: var(--brand); color: #fff;
-                  display: inline-flex; align-items: center; justify-content: center; font-size: .85rem; font-weight: 800; }
-    .brand-accent { color: #4ade80; }
-    .app-nav .nav-link { color: rgba(255,255,255,.72); font-weight: 500; border-radius: 10px; padding: .45rem .85rem !important; }
-    .app-nav .nav-link:hover { color: #fff; background: rgba(255,255,255,.08); }
-    .app-nav .nav-link.active { color: #fff; background: rgba(74,222,128,.16); }
-    .user-chip { display: inline-flex; align-items: center; gap: .5rem; color: #fff; margin: 0 .75rem; }
-    .user-avatar { width: 32px; height: 32px; border-radius: 50%; background: #334155; color: #fff; font-size: .8rem;
-                   font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
-    main h2 { font-weight: 700; letter-spacing: -.02em; margin-bottom: 1.25rem; }
-    .table { border-collapse: separate; border-spacing: 0; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
-    .table > :not(caption) > * > * { padding: .9rem 1.1rem; border-bottom-color: var(--line); }
-    .table thead th { background: #f8fafc; color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; }
-    .table tbody tr:last-child td { border-bottom: 0; }
-    .card, .list-group { border: 0; border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
-    .form-control, .form-select { border-radius: 10px; border-color: var(--line); padding: .6rem .9rem; }
-    .form-control:focus, .form-select:focus { border-color: var(--brand); box-shadow: 0 0 0 .2rem rgba(22,163,74,.18); }
-    .btn { border-radius: 10px; font-weight: 600; }
-    .btn-success { background: var(--brand); border-color: var(--brand); }
-    .btn-success:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
-    .alert { border: 0; border-radius: 12px; box-shadow: var(--shadow); }
-    .alert-success { background: var(--brand-soft); color: #166534; }
-    .alert-danger { background: #fee2e2; color: #991b1b; }
-    .badge { border-radius: 999px; padding: .42em .8em; font-weight: 600; }
-    .badge.bg-secondary { background: #e2e8f0 !important; color: #475569; }
-    .badge.bg-success { background: var(--brand-soft) !important; color: #166534; }
-    .badge.bg-warning { background: #fde68a !important; color: #78350f; }
-    a { color: var(--brand-dark); }
-    .app-footer { color: var(--muted); font-size: .85rem; }
-  </style>
+  <!-- Our design: colours, fonts and shapes (files in app/static/css/) -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/composants.css' %}">
+  <link rel="stylesheet" href="{% static 'css/campus.css' %}">
 </head>
-<body>
+<body class="front {% block body_class %}{% endblock %}">
 
-<!-- ===== 1. The navigation bar (same on every page) ===== -->
-<nav class="navbar navbar-expand-lg navbar-dark app-nav mb-4">
-  <div class="container">
-    <a class="navbar-brand" href="/"><span class="brand-mark">SC</span> Sports <span class="brand-accent">Campus</span></a>
+<!-- ===== 1. Header (same on every page) ===== -->
+<header class="site-head site-head-solid">
+  <div class="site-head-in">
+    <a class="site-brand" href="/">
+      <span class="site-brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"/></svg>
+      </span>
+      Sports Campus
+    </a>
 
     {% if user.is_authenticated %}
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Menu">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="mainNav">
+    <!-- Links in the middle: they depend on the role of the logged-in user -->
+    <nav class="site-nav" aria-label="Main menu">
+      {% if user.role == "PLAYER" %}
+        <a href="/booking/" {% if request.path == '/booking/' %}class="current"{% endif %}>Book a court</a>
+        <a href="/booking/my-bookings/" {% if request.path == '/booking/my-bookings/' %}class="current"{% endif %}>My bookings</a>
+        <a href="/orders/" {% if request.path == '/orders/' %}class="current"{% endif %}>Order food</a>
+        <a href="/orders/my-orders/" {% if request.path == '/orders/my-orders/' %}class="current"{% endif %}>My orders</a>
+      {% elif user.role == "FB_STAFF" %}
+        <a href="/orders/staff/" {% if request.path == '/orders/staff/' %}class="current"{% endif %}>Orders to prepare</a>
+      {% else %}
+        <a href="/admin/">Admin panel</a>
+      {% endif %}
+    </nav>
 
-      <!-- Links on the left: they depend on the role of the logged-in user -->
-      <div class="navbar-nav me-auto">
-        {% if user.role == "PLAYER" %}
-          <a class="nav-link {% if request.path == '/booking/' %}active{% endif %}" href="/booking/">Book a court</a>
-          <a class="nav-link {% if request.path == '/booking/my-bookings/' %}active{% endif %}" href="/booking/my-bookings/">My bookings</a>
-          <a class="nav-link {% if request.path == '/orders/' %}active{% endif %}" href="/orders/">Order food</a>
-          <a class="nav-link {% if request.path == '/orders/my-orders/' %}active{% endif %}" href="/orders/my-orders/">My orders</a>
-        {% elif user.role == "FB_STAFF" %}
-          <a class="nav-link {% if request.path == '/orders/staff/' %}active{% endif %}" href="/orders/staff/">Orders to prepare</a>
-        {% elif user.role == "ADMINISTRATOR" %}
-          <a class="nav-link" href="/admin/">Admin panel</a>
-        {% endif %}
-      </div>
-
-      <!-- On the right: notifications, the user's name, log out -->
-      <div class="navbar-nav ms-auto align-items-lg-center">
-        {% if user.role == "PLAYER" %}
-        <a class="nav-link {% if request.path == '/notifications/' %}active{% endif %}" href="/notifications/">Notifications
-          {% if unread_count %}<span class="badge bg-warning">{{ unread_count }}</span>{% endif %}</a>
-        {% endif %}
-        <span class="user-chip"><span class="user-avatar">{{ user.get_initials|default:"?" }}</span>{{ user.name }}</span>
-        <form method="post" action="/logout/">{% csrf_token %}
-          <button class="btn btn-outline-light btn-sm">Log out</button>
-        </form>
-      </div>
+    <!-- On the right: notifications, the user, log out -->
+    <div class="site-actions">
+      {% if user.role == "PLAYER" %}
+      <a class="site-icon {% if request.path == '/notifications/' %}current{% endif %}" href="/notifications/" aria-label="Notifications">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        {% if unread_count %}<span class="site-badge">{{ unread_count }}</span>{% endif %}
+      </a>
+      {% endif %}
+      <span class="site-who">
+        <span class="site-avatar" aria-hidden="true">{{ user.get_initials|slice:":2"|default:"?" }}</span>
+        <span>{{ user.name|default:user.email }}<small>{{ user.get_role_display|default:"Superuser" }}</small></span>
+      </span>
+      <form method="post" action="/logout/">{% csrf_token %}
+        <button class="site-icon" type="submit" aria-label="Log out" title="Log out">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+        </button>
+      </form>
+    </div>
+    {% else %}
+    <nav class="site-nav"></nav>
+    <div class="site-actions">
+      <a class="site-link" href="/login/">Log in</a>
+      <a class="site-cta" href="/register/">Create an account</a>
     </div>
     {% endif %}
   </div>
-</nav>
+</header>
 
-<main class="container pb-5">
-  <!-- ===== 2. Messages: success or error sent by a view ===== -->
+<!-- ===== 2. The page content ===== -->
+<main class="container">
   {% for message in messages %}
-    <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %}">{{ message }}</div>
+    <div class="alert alert-{{ message.tags }}" role="alert">{{ message }}</div>
   {% endfor %}
 
-  <!-- ===== 3. The empty slot that each page fills with its own content ===== -->
   {% block content %}{% endblock %}
 </main>
 
-<footer class="app-footer text-center py-4">
-  Sports Campus Platform · Software Design and Architecture mini-project · HIDE 2025/2026
+<!-- ===== 3. Footer ===== -->
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <div class="site-foot-cols">
+      <div class="site-foot-about">
+        <span class="site-foot-brand">Sports Campus</span>
+        <p>Book a padel or football court, order your drink before the match, and pick it up on your way out.</p>
+      </div>
+      {% if not user.is_authenticated or user.role == "PLAYER" %}
+      <nav aria-label="Play"><span>Play</span><a href="/booking/">Book a court</a><a href="/booking/my-bookings/">My bookings</a></nav>
+      <nav aria-label="Cafeteria"><span>Cafeteria</span><a href="/orders/">Order food</a><a href="/orders/my-orders/">My orders</a></nav>
+      {% if user.is_authenticated %}
+      <nav aria-label="Account"><span>Account</span><a href="/notifications/">Notifications</a></nav>
+      {% else %}
+      <nav aria-label="Account"><span>Account</span><a href="/login/">Log in</a><a href="/register/">Create an account</a></nav>
+      {% endif %}
+      {% endif %}
+    </div>
+    <p class="site-foot-giant" aria-hidden="true">Sports Campus</p>
+    <div class="site-foot-bottom">
+      <span>© 2026 Sports Campus · HIDE 2PI mini-project</span>
+      <span>Made in Tunisia</span>
+    </div>
+  </div>
 </footer>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+{% block scripts %}{% endblock %}
 </body>
 </html>

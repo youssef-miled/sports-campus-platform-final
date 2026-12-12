@@ -1,37 +1,104 @@
 {% extends "base.html" %}
+{% block title %}Order food{% endblock %}
+
 {% block content %}
-<h1 class="h3 mb-3">Cafeteria menu</h1>
-
-<form method="post">
-  {% csrf_token %}
-  <table class="table align-middle">
-    <thead>
-      <tr><th>Item</th><th>Category</th><th>Price</th><th>In stock</th><th>Quantity</th></tr>
-    </thead>
-    <tbody>
-      {% for item in items %}
-      <tr>
-        <td>{{ item.name }}</td>
-        <td>{{ item.get_category_display }}</td>
-        <td>{{ item.price_tnd|floatformat:2 }} TND</td>
-        <td>{{ item.stock }}</td>
-        <td>
-          <input type="number" name="qty_{{ item.id }}" min="0" max="{{ item.stock }}"
-                 value="0" class="form-control" style="width: 90px;">
-        </td>
-      </tr>
-      {% empty %}
-      <tr><td colspan="5">No items available right now.</td></tr>
-      {% endfor %}
-    </tbody>
-  </table>
-
-  <div class="mb-3">
-    <label for="pickup_time" class="form-label">Pickup time</label>
-    <input type="datetime-local" id="pickup_time" name="pickup_time"
-           class="form-control" style="max-width: 280px;" required>
+<div class="fo-section-head">
+  <div>
+    <h1>Cafeteria menu</h1>
+    <p>Order before your match and pick it up at the counter, at least 10 minutes from now.</p>
   </div>
-  <button type="submit" class="btn btn-primary">Place order</button>
-  <a href="{% url 'fnb:my_orders' %}" class="btn btn-outline-secondary">My orders</a>
+  <a href="{% url 'fnb:my_orders' %}" class="btn">My orders</a>
+</div>
+
+<form method="post" class="menu-layout" id="order-form">
+  {% csrf_token %}
+
+  <!-- Left: one card per menu item -->
+  <div class="product-grid">
+    {% for item in items %}
+    <div class="product-card" data-price="{{ item.price_tnd|stringformat:'f' }}" data-name="{{ item.name }}">
+      <div class="product-img menu-img cat-{{ item.category|lower }}" aria-hidden="true">
+        {% if item.category == "DRINK" %}🥤{% elif item.category == "SNACK" %}🍫{% else %}🥪{% endif %}
+      </div>
+      <div class="product-body">
+        <span class="chip">{{ item.get_category_display }}</span>
+        <h3>{{ item.name }}</h3>
+        <p class="price">{{ item.price_tnd|floatformat:2 }} TND</p>
+        <p class="stock stock-ok">{{ item.stock }} in stock</p>
+        <div class="qty">
+          <button type="button" class="btn" data-step="-1" aria-label="Less">−</button>
+          <input type="number" name="qty_{{ item.id }}" min="0" max="{{ item.stock }}" value="0" aria-label="Quantity of {{ item.name }}">
+          <button type="button" class="btn" data-step="1" aria-label="More">+</button>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="empty-state"><b>The menu is empty right now</b>Come back a bit later.</div>
+    {% endfor %}
+  </div>
+
+  <!-- Right: the basket, updated live -->
+  <aside class="panel basket">
+    <h2>Your order</h2>
+    <ul class="basket-lines" id="basket-lines"><li class="muted">Nothing yet: use the + buttons.</li></ul>
+    <div class="basket-total"><span class="muted">Total</span><strong id="basket-total">0.00 TND</strong></div>
+    <div class="field">
+      <label for="pickup_time">Pickup time</label>
+      <input type="datetime-local" id="pickup_time" name="pickup_time" required>
+    </div>
+    <button type="submit" class="btn btn-primary btn-block" id="order-btn" disabled>Place order</button>
+  </aside>
 </form>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Small script that makes the page react without reloading:
+// the + / - buttons, the basket and the total.
+document.addEventListener("DOMContentLoaded", () => {
+  const cards = document.querySelectorAll(".product-card");
+  const lines = document.getElementById("basket-lines");
+  const total = document.getElementById("basket-total");
+  const button = document.getElementById("order-btn");
+
+  function refreshBasket() {
+    let sum = 0;
+    lines.innerHTML = "";
+    cards.forEach((card) => {
+      const qty = parseInt(card.querySelector("input").value, 10) || 0;
+      card.classList.toggle("is-picked", qty > 0);
+      if (qty > 0) {
+        const price = parseFloat(card.dataset.price);
+        sum += qty * price;
+        const li = document.createElement("li");
+        li.innerHTML = `<span>${qty} × ${card.dataset.name}</span><b>${(qty * price).toFixed(2)}</b>`;
+        lines.appendChild(li);
+      }
+    });
+    if (sum === 0) lines.innerHTML = '<li class="muted">Nothing yet: use the + buttons.</li>';
+    total.textContent = sum.toFixed(2) + " TND";
+    button.disabled = sum === 0;
+  }
+
+  cards.forEach((card) => {
+    const input = card.querySelector("input");
+    card.querySelectorAll("[data-step]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const max = parseInt(input.max, 10);
+        const next = (parseInt(input.value, 10) || 0) + parseInt(b.dataset.step, 10);
+        input.value = Math.max(0, Math.min(max, next));
+        refreshBasket();
+      });
+    });
+    input.addEventListener("input", refreshBasket);
+  });
+
+  // Suggest a pickup time 20 minutes from now
+  const pickup = document.getElementById("pickup_time");
+  const soon = new Date(Date.now() + 20 * 60000 - new Date().getTimezoneOffset() * 60000);
+  pickup.value = soon.toISOString().slice(0, 16);
+
+  refreshBasket();
+});
+</script>
 {% endblock %}

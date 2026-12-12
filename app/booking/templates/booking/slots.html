@@ -1,55 +1,87 @@
 {% extends "base.html" %}
-{% block content %}
-<h1 class="h3 mb-3">Book a court</h1>
+{% block title %}Book a court{% endblock %}
 
-<form method="get" class="row g-2 mb-4">
-  <div class="col-auto">
-    <select name="court" class="form-select" required>
-      <option value="">Choose a court</option>
-      {% for court in courts %}
-      <option value="{{ court.id }}" {% if court.id == selected_court %}selected{% endif %}>
-        {{ court.name }} ({{ court.get_sport_display }})
-      </option>
-      {% endfor %}
-    </select>
+{% block content %}
+<!-- Dark banner with the search card on the right -->
+<section class="fo-hero fo-hero-dark">
+  <div class="fo-hero-in">
+    <div class="fo-hero-text">
+      <p class="fo-eyebrow">● Courts open from 10:00 to midnight</p>
+      <h1 class="fo-title">Book your <em>court</em> in a few clicks</h1>
+      <p class="fo-lead">Pick a court and a day, see every free slot with its price, and book it instantly.</p>
+      <ul class="fo-checks">
+        <li>Padel and football</li>
+        <li>Off-peak prices before 17:00</li>
+        <li>Free cancellation</li>
+      </ul>
+    </div>
+    <div class="fo-hero-side">
+      <div class="fo-float">
+        <h2>Find a slot</h2>
+        <form method="get" class="search-form">
+          <div class="field">
+            <label for="court">Court</label>
+            <select id="court" name="court" required>
+              <option value="">Choose a court</option>
+              {% for court in courts %}
+              <option value="{{ court.id }}" {% if court.id == selected_court %}selected{% endif %}>{{ court.name }} · {{ court.get_sport_display }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="field">
+            <label for="date">Day</label>
+            <input type="date" id="date" name="date" value="{{ day }}">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Show slots</button>
+        </form>
+      </div>
+    </div>
   </div>
-  <div class="col-auto">
-    <input type="date" name="date" value="{{ day }}" class="form-control">
-  </div>
-  <div class="col-auto">
-    <button type="submit" class="btn btn-primary">Show slots</button>
-    <a href="{% url 'booking:my_bookings' %}" class="btn btn-outline-secondary">My bookings</a>
-  </div>
-</form>
+</section>
 
 {% if selected_court %}
-<table class="table align-middle">
-  <thead>
-    <tr><th>Start</th><th>Duration</th><th>Price</th><th></th></tr>
-  </thead>
-  <tbody>
+  {% for court in courts %}{% if court.id == selected_court %}
+  <div class="fo-section-head">
+    <h2>{{ court.name }}</h2>
+    <p>{{ court.get_sport_display }} · base price {{ court.price_per_hour|floatformat:0 }} TND / hour</p>
+  </div>
+  {% endif %}{% endfor %}
+
+  <div class="slot-grid">
     {% for row in rows %}
-    <tr>
-      <td>{{ row.slot.start_time|time:"H:i" }}</td>
-      <td>{{ row.slot.duration_minutes }} min</td>
-      <td>{{ row.price|floatformat:2 }} TND</td>
-      <td>
-        {% if row.available %}
-        <form method="post" action="{% url 'booking:book_slot' row.slot.id %}">
-          {% csrf_token %}
-          <input type="hidden" name="court" value="{{ selected_court }}">
-          <input type="hidden" name="date" value="{{ day }}">
-          <button type="submit" class="btn btn-sm btn-primary">Book</button>
-        </form>
-        {% else %}
-        <span class="text-muted">Not available</span>
-        {% endif %}
-      </td>
-    </tr>
+    <div class="slot {% if not row.available %}is-taken{% endif %}">
+      <span class="chip {% if row.pricing == 'Peak hours' %}chip-peak{% endif %}">{{ row.pricing }}</span>
+      <span class="slot-time">{{ row.slot.start_time|time:"H:i" }} <small>· {{ row.slot.duration_minutes }} min</small></span>
+      <p class="price">{{ row.price|floatformat:2 }} TND</p>
+      {% if row.available %}
+      <form method="post" action="{% url 'booking:book_slot' row.slot.id %}">
+        {% csrf_token %}
+        <input type="hidden" name="court" value="{{ selected_court }}">
+        <input type="hidden" name="date" value="{{ day }}">
+        <button type="submit" class="btn btn-primary">Book</button>
+      </form>
+      {% else %}
+      <p class="stock stock-out">Not available</p>
+      {% endif %}
+    </div>
     {% empty %}
-    <tr><td colspan="4">No slots for this court on this date.</td></tr>
+    <div class="empty-state"><b>No slots on this day</b>Try another day or another court.</div>
     {% endfor %}
-  </tbody>
-</table>
+  </div>
+{% else %}
+  <div class="fo-section-head">
+    <h2>Our courts</h2>
+    <p>Click a court to see today's slots.</p>
+  </div>
+  <div class="cards">
+    {% for court in courts %}
+    <a class="card" href="?court={{ court.id }}&date={{ day }}">
+      <span class="card-code">{{ court.get_sport_display|upper }}</span>
+      <h3>{{ court.name }}</h3>
+      <p>From {{ court.price_per_hour|floatformat:0 }} TND / hour</p>
+      <small class="muted">See slots →</small>
+    </a>
+    {% endfor %}
+  </div>
 {% endif %}
 {% endblock %}
