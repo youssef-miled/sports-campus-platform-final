@@ -79,8 +79,10 @@
 
       <!-- On the right: notifications, the user's name, log out -->
       <div class="navbar-nav ms-auto align-items-lg-center">
+        {% if user.role == "PLAYER" %}
         <a class="nav-link {% if request.path == '/notifications/' %}active{% endif %}" href="/notifications/">Notifications
           {% if unread_count %}<span class="badge bg-warning">{{ unread_count }}</span>{% endif %}</a>
+        {% endif %}
         <span class="user-chip"><span class="user-avatar">{{ user.get_initials|default:"?" }}</span>{{ user.name }}</span>
         <form method="post" action="/logout/">{% csrf_token %}
           <button class="btn btn-outline-light btn-sm">Log out</button>

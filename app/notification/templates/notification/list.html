@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Notifications{% endblock %}
+
+{% block content %}
+<h2>Notifications</h2>
+
+{% for notification in notifications %}
+  <div class="card card-body mb-2 {% if not notification.is_read %}border-success{% endif %}">
+    {% if not notification.is_read %}<span class="badge bg-success mb-1" style="width: fit-content;">New</span>{% endif %}
+    {{ notification.message }}
+    <small class="text-muted">{{ notification.created_at|date:"d M Y, H:i" }}</small>
+  </div>
+{% empty %}
+  <p class="text-muted">No notifications yet. Place an order and you'll be notified here when it changes.</p>
+{% endfor %}
+{% endblock %}

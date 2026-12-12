@@ -20,7 +20,7 @@ from django.urls import include, path
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("", include("accounts.urls")),
-    path("booking/", include("booking.urls")),               # when Naim pushes booking/urls.py
-    path("orders/", include("fnb_ordering.urls")),           # when Hbib pushes fnb_ordering/urls.py
-    # path("notifications/", include("notification.urls")),   # when Rabii pushes notification/urls.py
+    path("booking/", include("booking.urls")),               
+    path("orders/", include("fnb_ordering.urls")),          
+    path("notifications/", include("notification.urls")),   
 ]
