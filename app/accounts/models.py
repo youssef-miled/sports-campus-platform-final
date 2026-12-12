@@ -33,6 +33,9 @@ class Player(User):
                                    default=SkillLevel.BEGINNER)
     rating = models.FloatField(default=0.0)
     matches_played = models.PositiveIntegerField(default=0)
+    class Meta:
+        verbose_name = "player"
+        verbose_name_plural = "players"
 
     def save(self, *args, **kwargs):
         self.role = Role.PLAYER
@@ -45,6 +48,9 @@ class Player(User):
 class Administrator(User):
     department = models.CharField(max_length=60, blank=True)
     access_level = models.PositiveSmallIntegerField(default=1)
+    class Meta:
+        verbose_name = "administrator"
+        verbose_name_plural = "administrators"
 
     def save(self, *args, **kwargs):
         self.role = Role.ADMINISTRATOR
@@ -53,6 +59,9 @@ class Administrator(User):
 
 class FBStaff(User):
     employee_id = models.CharField(max_length=20, blank=True)
+    class Meta:
+        verbose_name = "F&B staff member"
+        verbose_name_plural = "F&B staff"
 
     def save(self, *args, **kwargs):
         self.role = Role.FB_STAFF
