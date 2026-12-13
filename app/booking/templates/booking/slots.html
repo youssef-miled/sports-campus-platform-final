@@ -1,9 +1,10 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}Book a court{% endblock %}
 
 {% block content %}
 <!-- Dark banner with the search card on the right -->
-<section class="fo-hero fo-hero-dark">
+<section class="fo-hero fo-hero-dark hero-photo">
   <div class="fo-hero-in">
     <div class="fo-hero-text">
       <p class="fo-eyebrow">● Courts open from 10:00 to midnight</p>
@@ -75,11 +76,18 @@
   </div>
   <div class="cards">
     {% for court in courts %}
-    <a class="card" href="?court={{ court.id }}&date={{ day }}">
-      <span class="card-code">{{ court.get_sport_display|upper }}</span>
-      <h3>{{ court.name }}</h3>
-      <p>From {{ court.price_per_hour|floatformat:0 }} TND / hour</p>
-      <small class="muted">See slots →</small>
+    <a class="card court-card" href="?court={{ court.id }}&date={{ day }}">
+      {% if court.sport == "PADEL" %}
+      <img src="{% static 'img/padel-card.jpg' %}" alt="Padel court">
+      {% else %}
+      <img src="{% static 'img/football-card.jpg' %}" alt="Football pitch">
+      {% endif %}
+      <div class="court-body">
+        <span class="card-code">{{ court.get_sport_display|upper }}</span>
+        <h3>{{ court.name }}</h3>
+        <p>From {{ court.price_per_hour|floatformat:0 }} TND / hour</p>
+        <small class="muted">See slots →</small>
+      </div>
     </a>
     {% endfor %}
   </div>

@@ -56,10 +56,6 @@
 
 /* ---------- Cafeteria menu ---------- */
 .menu-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 1.4em; align-items: start; }
-.menu-img { font-size: 3rem; }
-.menu-img.cat-drink { background: linear-gradient(135deg, #DDF3EA, #86E3CE); }
-.menu-img.cat-snack { background: linear-gradient(135deg, #FBEFD5, #F2C46D); }
-.menu-img.cat-meal { background: linear-gradient(135deg, #F6E3D8, #E9A07A); }
 .qty { display: grid; grid-template-columns: 40px 1fr 40px; gap: .4em; margin-top: auto; padding-top: .6em; }
 .qty .btn { min-height: 40px; padding: 0; font-size: 1.15rem; }
 .qty input { text-align: center; font-weight: 700; min-height: 40px; padding: .3em; -moz-appearance: textfield; }
@@ -105,4 +101,44 @@
 .fo-hero-dark .fo-title em { color: var(--mint); }
 .fo-float h2 { margin-bottom: .9em; }
 .site-foot-giant { font-size: clamp(56px, 10.5vw, 150px); white-space: nowrap; }
-.menu-img { aspect-ratio: 16 / 9; }
+.menu-img { aspect-ratio: 4 / 3; }
+/* =========================================================
+   Photos
+   ========================================================= */
+
+/* "Book a court" banner: padel court photo under a dark green veil,
+   darker on the left so the white title stays readable */
+body.front .fo-hero-dark.hero-photo {
+    background-image: linear-gradient(90deg, rgba(4, 22, 14, .90) 0%, rgba(4, 22, 14, .62) 45%, rgba(4, 22, 14, .20) 100%),
+                      url("../img/padel-court.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+/* Court cards: photo on top, text below, gentle zoom on hover */
+.court-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.court-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.court-card:hover img { transform: scale(1.06); }
+.court-body { padding: 1em 1.2em 1.1em; }
+
+/* Log in / Create an account: form on the left, photo on the right */
+.auth-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); max-width: 980px; margin: 1.2em auto 2em;
+              background: var(--paper); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); }
+.auth-split.auth-split-wide { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); max-width: 1180px; }
+.auth-split .auth-card { margin: 0; max-width: none; border: 0; border-radius: 0; box-shadow: none; align-self: center; }
+.auth-photo { position: relative; min-height: 540px; background-size: cover; background-position: center; display: flex; align-items: flex-end; }
+.auth-photo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 22, 14, 0) 45%, rgba(4, 22, 14, .85) 100%); }
+.auth-photo-text { position: relative; padding: 1.8em; color: #fff; }
+.auth-photo-text b { display: block; font-family: var(--font-title); font-size: 1.6rem; line-height: 1.15; letter-spacing: -.02em; margin-bottom: .3em; }
+.auth-photo-text span { color: #CFE3D6; font-size: .95rem; }
+
+@media (max-width: 860px) {
+    .auth-split, .auth-split.auth-split-wide { grid-template-columns: 1fr; }
+    .auth-photo { min-height: 220px; order: -1; }
+}
+
+
+/* Menu cards: each item's photo fills the top of its card */
+.menu-img { overflow: hidden; padding: 0; }
+.menu-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.product-card:hover .menu-img img { transform: scale(1.06); }

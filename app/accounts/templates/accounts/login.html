@@ -1,8 +1,10 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}Log in{% endblock %}
 {% block body_class %}auth{% endblock %}
 
 {% block content %}
+<div class="auth-split">
 <div class="auth-card">
   <h1>Log in</h1>
   <p class="muted">Welcome back to Sports Campus.</p>
@@ -19,5 +21,9 @@
     <button class="btn btn-primary btn-block">Log in</button>
   </form>
   <p class="auth-switch">New player? <a href="{% url 'accounts:register' %}">Create an account</a></p>
+</div>
+<div class="auth-photo" style="background-image: url('{% static 'img/auth-padel.jpg' %}');">
+  <div class="auth-photo-text"><b>Your next match starts here.</b><span>Padel and football courts, booked in a few clicks.</span></div>
+</div>
 </div>
 {% endblock %}

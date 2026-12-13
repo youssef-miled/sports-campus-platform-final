@@ -20,6 +20,10 @@ class MenuItem(models.Model):
     stock = models.PositiveIntegerField(default=0)
     is_available = models.BooleanField(default=True)
     category = models.CharField(max_length=20, choices=FoodCategory.choices)
+    photo = models.CharField(
+        max_length=100, blank=True,
+        help_text='Photo file in static/img/, for example "menu/espresso.jpg". Leave empty to use the category photo.',
+    )
 
     def __str__(self):
         return self.name

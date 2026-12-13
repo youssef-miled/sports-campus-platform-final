@@ -20,14 +20,13 @@ COURTS = [
 SLOT_HOURS = [10, 12, 15, 17, 19, 21, 23]  
 
 MENU = [
-    ("Mineral water", FoodCategory.DRINK, 1.0),
-    ("Espresso", FoodCategory.DRINK, 2.5),
-    ("Fresh orange juice", FoodCategory.DRINK, 5.0),
-    ("Energy drink", FoodCategory.DRINK, 6.0),
-    ("Chips", FoodCategory.SNACK, 2.0),
-    ("Protein bar", FoodCategory.SNACK, 6.0),
-    ("Tuna sandwich", FoodCategory.MEAL, 6.0),
-    ("Chicken panini", FoodCategory.MEAL, 9.0),
+    ("Espresso", FoodCategory.DRINK, 5.0, "menu/espresso.jpg"),
+    ("Fresh orange juice", FoodCategory.DRINK, 7.0, "menu/orange-juice.jpg"),
+    ("Matcha", FoodCategory.DRINK, 17.0, "menu/matcha.jpg"),
+    ("Protein bar", FoodCategory.SNACK, 3.0, "menu/protein-bar.jpg"),
+    ("Granola bowl", FoodCategory.SNACK, 11.0, "menu/granola-bowl.jpg"),
+    ("Tuna sandwich", FoodCategory.MEAL, 7.0, "menu/tuna-sandwich.jpg"),
+    ("Chicken panini", FoodCategory.MEAL, 11.0, "menu/chicken-panini.jpg"),
 ]
 
 
@@ -66,6 +65,6 @@ class Command(BaseCommand):
                         court=court, date=today + timedelta(days=day), start_time=time(hour, 0))
 
     def create_menu(self):
-        for name, category, price in MENU:
+        for name, category, price, photo in MENU:
             MenuItem.objects.get_or_create(
-                name=name, defaults={"category": category, "price_tnd": price, "stock": 50})
+                name=name, defaults={"category": category, "price_tnd": price, "stock": 50, "photo": photo})

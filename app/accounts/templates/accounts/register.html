@@ -1,8 +1,10 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}Create an account{% endblock %}
 {% block body_class %}auth{% endblock %}
 
 {% block content %}
+<div class="auth-split auth-split-wide">
 <div class="auth-card auth-wide">
   <h1>Create a player account</h1>
   <p class="muted">A few details and you can book your first court.</p>
@@ -55,5 +57,9 @@
     <button class="btn btn-primary btn-block">Create my account</button>
   </form>
   <p class="auth-switch">Already have an account? <a href="{% url 'accounts:login' %}">Log in</a></p>
+</div>
+<div class="auth-photo" style="background-image: url('{% static 'img/auth-football.jpg' %}');">
+  <div class="auth-photo-text"><b>Join the campus.</b><span>Book courts, order before your match, and get notified when it is ready.</span></div>
+</div>
 </div>
 {% endblock %}

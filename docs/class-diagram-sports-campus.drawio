@@ -224,7 +224,7 @@
           <mxGeometry height="26" width="300" y="164" as="geometry" />
         </mxCell>
         <mxCell id="MenuItem" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#FFF0E5;strokeColor=#F0B48A;fontColor=#1B1F24;fontSize=13;align=center;startSize=26;" value="MenuItem" vertex="1">
-          <mxGeometry height="190" width="300" x="1180" y="640" as="geometry" />
+          <mxGeometry height="216" width="300" x="1180" y="640" as="geometry" />
         </mxCell>
         <mxCell id="k56" parent="MenuItem" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontColor=#1B1F24;fontSize=12;" value="- name: String" vertex="1">
           <mxGeometry height="26" width="300" y="26" as="geometry" />
@@ -241,11 +241,14 @@
         <mxCell id="k59" parent="MenuItem" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontColor=#1B1F24;fontSize=12;" value="- category: FoodCategory" vertex="1">
           <mxGeometry height="26" width="300" y="130" as="geometry" />
         </mxCell>
+        <mxCell id="m_photo" parent="MenuItem" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontColor=#1B1F24;fontSize=12;" value="- photo: String" vertex="1">
+          <mxGeometry height="26" width="300" y="156" as="geometry" />
+        </mxCell>
         <mxCell id="k60" parent="MenuItem" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;html=1;strokeColor=#F0B48A;" value="" vertex="1">
-          <mxGeometry height="8" width="300" y="156" as="geometry" />
+          <mxGeometry height="8" width="300" y="182" as="geometry" />
         </mxCell>
         <mxCell id="k61" parent="MenuItem" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontColor=#1B1F24;fontSize=12;fontStyle=4;" value="+ getAvailableItems(): MenuItem[*]" vertex="1">
-          <mxGeometry height="26" width="300" y="164" as="geometry" />
+          <mxGeometry height="26" width="300" y="190" as="geometry" />
         </mxCell>
         <mxCell id="Court" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;fontSize=13;align=center;startSize=26;" value="Court" vertex="1">
           <mxGeometry height="164" width="300" x="40" y="920" as="geometry" />
@@ -628,7 +631,7 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="eMaint" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontColor=#1B1F24;fontSize=13;align=center;fillColor=#FFF9DB;strokeColor=#E9D58A;startSize=40;" value="&lt;i&gt;«enumeration»&lt;/i&gt;&lt;br&gt;MaintenanceStatus" vertex="1">
-          <mxGeometry height="118" width="220" x="1560" y="1292" as="geometry" />
+          <mxGeometry height="118" width="220" x="1560" y="1318" as="geometry" />
         </mxCell>
         <mxCell id="ms1" parent="eMaint" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontColor=#1B1F24;fontSize=12;" value="OPEN" vertex="1">
           <mxGeometry height="26" width="220" y="40" as="geometry" />
@@ -640,7 +643,7 @@
           <mxGeometry height="26" width="220" y="92" as="geometry" />
         </mxCell>
         <mxCell id="eRole" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#FFF9DB;strokeColor=#E9D58A;fontColor=#1B1F24;fontSize=13;align=center;startSize=40;" value="&lt;i&gt;«enumeration»&lt;/i&gt;&lt;br&gt;Role" vertex="1">
-          <mxGeometry height="118" width="220" x="1560" y="1440" as="geometry" />
+          <mxGeometry height="118" width="220" x="1560" y="1466" as="geometry" />
         </mxCell>
         <mxCell id="er0" parent="eRole" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontColor=#1B1F24;fontSize=12;" value="PLAYER" vertex="1">
           <mxGeometry height="26" width="220" y="40" as="geometry" />

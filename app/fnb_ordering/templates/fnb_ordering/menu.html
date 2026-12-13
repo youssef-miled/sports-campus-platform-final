@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}Order food{% endblock %}
 
 {% block content %}
@@ -17,8 +18,11 @@
   <div class="product-grid">
     {% for item in items %}
     <div class="product-card" data-price="{{ item.price_tnd|stringformat:'f' }}" data-name="{{ item.name }}">
-      <div class="product-img menu-img cat-{{ item.category|lower }}" aria-hidden="true">
-        {% if item.category == "DRINK" %}🥤{% elif item.category == "SNACK" %}🍫{% else %}🥪{% endif %}
+      <div class="product-img menu-img">
+        {% if item.photo %}<img src="{% static 'img/'|add:item.photo %}" alt="{{ item.name }}">
+        {% elif item.category == "DRINK" %}<img src="{% static 'img/menu-drink.jpg' %}" alt="">
+        {% elif item.category == "SNACK" %}<img src="{% static 'img/menu-snack.jpg' %}" alt="">
+        {% else %}<img src="{% static 'img/menu-meal.jpg' %}" alt="">{% endif %}
       </div>
       <div class="product-body">
         <span class="chip">{{ item.get_category_display }}</span>
