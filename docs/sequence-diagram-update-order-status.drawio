@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Update order status" id="update-order-status">
-    <mxGraphModel dx="1468" dy="1032" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1620" pageHeight="820" background="#FFFFFF" math="0" shadow="0" adaptiveColors="none">
+    <mxGraphModel dx="1596" dy="1123" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1620" pageHeight="820" background="#FFFFFF" math="0" shadow="0" adaptiveColors="none">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -73,7 +73,7 @@
             <mxPoint x="854" y="290" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="c24" edge="1" parent="1" style="html=1;endArrow=open;endFill=0;endSize=10;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="5: update(order)">
+        <mxCell id="c24" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#000000;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;rounded=0;" value="5: update(order)">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="872" y="405" as="sourcePoint" />
             <mxPoint x="1114" y="405" as="targetPoint" />
@@ -129,12 +129,12 @@
         </mxCell>
         <mxCell id="mNotify" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#000000;rounded=0;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="866" y="360" as="sourcePoint" />
-            <mxPoint x="872" y="385" as="targetPoint" />
             <Array as="points">
               <mxPoint x="916" y="360" />
               <mxPoint x="916" y="385" />
             </Array>
+            <mxPoint x="866" y="360" as="sourcePoint" />
+            <mxPoint x="872" y="385" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="lNotify" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="4: notify()" vertex="1">
